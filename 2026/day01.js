@@ -12,15 +12,17 @@ var inputs = require("./day01Input.json");
   const mostFrequent = new Map([...map.entries()].sort((a, b) => b[1] - a[1]));
   const leastFrequent = new Map([...map.entries()].sort((a, b) => a[1] - b[1]));
 
-  console.log("Most frequent 3:");
   const mfIterator = mostFrequent.keys();
+  let mfMult = 1;
+  let lfMult = 1;
   for (var i = 0; i < NUMBERS_WANTED; i++) {
-    console.log(mfIterator.next().value);
+    mfMult *= mfIterator.next().value;
   }
 
-  console.log("Least frequent 3:");
   const lfIterator = leastFrequent.keys();
   for (var i = 0; i < NUMBERS_WANTED; i++) {
-    console.log(lfIterator.next().value);
+    lfMult *= lfIterator.next().value;
   }
+  console.log(`Most frequent product: ${mfMult}`);
+  console.log(`Least frequent product: ${lfMult}`);
 })();
